@@ -22,6 +22,23 @@ Abre `http://localhost:8080` en tu navegador. Para ejecutar las seis pruebas del
 node --test tests/model.test.cjs
 ```
 
+## Despliegue en Vercel
+
+Importa este repositorio desde tu cuenta de Vercel. El archivo `vercel.json` configura la publicación de la carpeta `dist` como sitio estático.
+
+| Ajuste | Valor |
+| --- | --- |
+| Framework Preset | Other |
+| Root Directory | Raíz del repositorio (`./`) |
+| Build Command | Vacío; sin compilación |
+| Install Command | Vacío; sin instalación |
+| Output Directory | `dist` |
+| Variables de entorno | Ninguna para este simulador |
+
+Selecciona la rama `main` y pulsa Deploy. El simulador usa navegación con fragmentos (`#organizador`, `#administracion`, etc.), por lo que no requiere reglas adicionales de rutas.
+
+El despliegue conserva las funciones de demostración descritas arriba: datos locales al navegador, pagos simulados y asistente de ventas basado en reglas.
+
 ## Producción futura
 
 Integrar autenticación y permisos de servidor, base de datos transaccional, cupos con reservas y vencimiento, pasarela y confirmación verificable de pagos, idempotencia de notificaciones, comprobación de códigos contra el servidor, correo transaccional y agente de IA conectado a herramientas autorizadas. El prototipo representa el flujo y no debe usarse para vender ni validar entradas reales.
